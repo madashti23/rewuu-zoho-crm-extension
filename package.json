@@ -1,0 +1,13 @@
+{
+  "name": "rewuu-zoho-crm-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rewuu Feedback Forms widget for Zoho CRM",
+  "scripts": {
+    "test": "node --test",
+    "wording:check": "node scripts/wording-scan.mjs",
+    "package": "zip -r dist/rewuu-zoho-crm-widget-1.0.0.zip plugin-manifest.json app"
+  },
+  "license": "MIT"
+}

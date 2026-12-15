@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rewuu Feedback Forms</title>
+    <link rel="stylesheet" href="./widget.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">R</div>
+          <div>
+            <h1>Rewuu Feedback Forms</h1>
+            <p class="subtitle">AI customer feedback software inside Zoho CRM</p>
+          </div>
+        </div>
+        <div class="status-group">
+          <span id="record-context" class="pill pill-muted">Local Preview</span>
+          <span id="connection-badge" class="pill pill-offline">Not connected</span>
+        </div>
+      </header>
+
+      <div id="alert-banner" class="alert hidden" role="status" aria-live="polite"></div>
+
+      <section id="connect-card" class="card">
+        <div class="card-header">
+          <h2>Connect Rewuu Account</h2>
+          <a
+            id="api-keys-link"
+            class="text-link"
+            href="https://rewuu.com/dashboard/settings?section=integrations&view=keys"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Get API key</a>
+        </div>
+        <p class="help-text">
+          Enter your Rewuu API key to manage Rewuu Feedback Forms and view recent customer conversations for this record.
+        </p>
+        <form id="connect-form" class="connect-form">
+          <label class="field">
+            <span>Rewuu API Key</span>
+            <input
+              id="api-key-input"
+              type="password"
+              autocomplete="off"
+              placeholder="rwu_..."
+              required
+            />
+          </label>
+          <div class="actions">
+            <button type="submit" id="connect-btn" class="btn btn-primary">Connect</button>
+            <button type="button" id="org-var-btn" class="btn btn-secondary hidden">Load Org Key</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="account-bar" class="card compact hidden">
+        <div class="account-row">
+          <div>
+            <strong id="business-name">Connected workspace</strong>
+            <div id="key-scopes" class="meta-text"></div>
+          </div>
+          <div class="actions">
+            <a
+              id="dashboard-link"
+              class="btn btn-secondary btn-sm"
+              href="https://rewuu.com/dashboard/private-feedback"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Open Rewuu</a>
+            <button type="button" id="disconnect-btn" class="btn btn-ghost btn-sm">Disconnect</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="workspace" class="workspace hidden">
+        <section class="card">
+          <div class="card-header">
+            <h2>Create Feedback Form</h2>
+            <span id="record-hint" class="meta-text"></span>
+          </div>
+          <form id="create-form" class="stack">
+            <label class="field">
+              <span>Form name</span>
+              <input
+                id="form-name-input"
+                type="text"
+                maxlength="120"
+                placeholder="e.g. Onboarding check-in"
+                required
+              />
+            </label>
+            <label class="field">
+              <span>Purpose</span>
+              <textarea
+                id="form-purpose-input"
+                rows="2"
+                maxlength="500"
+                placeholder="What would you like to learn from this customer?"
+                required
+              ></textarea>
+            </label>
+            <div class="actions">
+              <button type="submit" id="create-form-btn" class="btn btn-primary">Create Feedback Form</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Feedback Forms</h2>
+            <button type="button" id="refresh-forms-btn" class="btn btn-ghost btn-sm">Refresh</button>
+          </div>
+          <ul id="forms-list" class="item-list"></ul>
+          <p id="forms-empty" class="empty-state hidden">No feedback forms yet. Create one above to share with your customer.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Recent Customer Conversations</h2>
+            <div class="actions">
+              <button type="button" id="clear-filter-btn" class="btn btn-ghost btn-sm hidden">All forms</button>
+              <button type="button" id="refresh-conversations-btn" class="btn btn-ghost btn-sm">Refresh</button>
+            </div>
+          </div>
+          <ul id="conversations-list" class="item-list"></ul>
+          <p id="conversations-empty" class="empty-state hidden">No customer conversations recorded yet.</p>
+        </section>
+      </div>
+    </main>
+
+    <script src="https://live.zwidgets.com/js-sdk/1.2/ZohoEmbededAppSDK.min.js"></script>
+    <script type="module" src="./widget.js"></script>
+  </body>
+</html>

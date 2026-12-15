@@ -1,0 +1,18 @@
+{
+  "service": "CRM",
+  "locale": [
+    "en"
+  ],
+  "modules": {
+    "widgets": [
+      {
+        "location": "crm.detailview.button",
+        "name": "Rewuu Feedback Forms",
+        "url": "/app/widget.html"
+      }
+    ]
+  },
+  "whiteListedDomains": [
+    "https://rewuu.com"
+  ]
+}
